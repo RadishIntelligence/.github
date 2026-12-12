@@ -62,7 +62,7 @@
 
 [访问设计系统预览](https://ui.radishx.com/) · [阅读项目文档](https://github.com/RadishIntelligence/RadishUI/tree/master/docs)
 
-当前为工程预览。Workbench 提供亮暗语义 token、共享 React 组件和界面示例。RadishX 的 About 页面已有限接入。
+Workbench 提供亮暗主题、React 组件和界面示例预览。React 与 tokens 包 `26.12.1` 已通过 GitHub Packages 受限发行。RadishX 的 About 页面仍使用 `26.11.1` 试点包，仅接入 Button 与 Dialog。
 
 ## ❤️ 我们的成员
 
