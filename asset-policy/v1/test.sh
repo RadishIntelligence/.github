@@ -2,6 +2,9 @@
 set -euo pipefail
 
 checker="$(cd -- "$(dirname -- "$0")" && pwd)/check.sh"
+version=$(bash "$checker" --version)
+[[ "$version" == '1.0.1' ]]
+cmp "$checker" "$(dirname -- "$checker")/../../.radish-assets/check.sh"
 fixture=$(mktemp -d "${TMPDIR:-/tmp}/radish-asset-fixture.XXXXXXXX")
 trap 'rm -rf -- "$fixture"' EXIT
 cd "$fixture"
@@ -15,7 +18,7 @@ printf 'grandfathered\n' > output/playwright/old.log
 git add README.md output/playwright/old.log
 git commit --quiet -m 'fixture baseline'
 base=$(git rev-parse HEAD)
-printf 'version\t1.0.0\nbaseline\t%s\n' "$base" > .radish-assets/policy.tsv
+printf 'version\t%s\nbaseline\t%s\n' "$version" "$base" > .radish-assets/policy.tsv
 
 fail_with() {
   local expected=$1 rc=0
@@ -85,4 +88,42 @@ printf 'refs/heads/main %s refs/heads/main %s\n' "$head" "$base" |
 printf 'refs/heads/main %s refs/heads/main %040d\n' "$head" 0 |
   fail_with 'transient.otf' --pre-push
 bash "$checker" --range "$base" "$base"
+# A fast-forward back to dev inherits an asset from the merge's second parent.
+git switch --quiet -c stable "$base"
+git switch --quiet -c dev
+dd if=/dev/zero of=existing.otf bs=1048576 count=6 2>/dev/null
+git add existing.otf
+git commit --quiet -m 'asset predates policy'
+adoption=$(git rev-parse HEAD)
+printf 'version\t%s\nbaseline\t%s\n' "$version" "$adoption" > .radish-assets/policy.tsv
+git add .radish-assets/policy.tsv
+git commit --quiet -m 'adopt policy'
+dev=$(git rev-parse HEAD)
+git switch --quiet stable
+git merge --quiet --no-ff dev -m 'merge with unchanged inherited asset'
+merged=$(git rev-parse HEAD)
+printf 'refs/heads/dev %s refs/heads/dev %s\n' "$merged" "$dev" |
+  bash "$checker" --pre-push
+
+# A new path or replacement made during conflict resolution must still fail.
+git switch --quiet -c changed "$base"
+git merge --quiet --no-commit --no-ff dev
+cp existing.otf copied.otf
+printf 'changed\n' >> existing.otf
+git add existing.otf copied.otf
+git commit --quiet -m 'change inherited asset and add another path'
+fail_with 'Binary needs an exception copied.otf' --range "$dev" HEAD
+grep -F 'Binary needs an exception existing.otf' result.txt >/dev/null
+
+# A forbidden intermediate object still belongs to the incoming history.
+git switch --quiet -c topic dev
+cp existing.otf removed.otf
+git add removed.otf
+git commit --quiet -m 'temporary binary'
+git rm --quiet removed.otf
+git commit --quiet -m 'remove temporary binary'
+git switch --quiet dev
+git merge --quiet --no-ff topic -m 'merge intermediate binary'
+fail_with 'Binary needs an exception removed.otf' --range "$dev" HEAD
+
 printf '%s\n' 'Repository asset checker regression cases passed.'
