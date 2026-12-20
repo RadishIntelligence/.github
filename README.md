@@ -45,7 +45,11 @@
 | `profile/assets/company-lockup-v9-profile-mono-light-3x2.png` | 3:2 白底黑线黑字上下版样张，叶片空心（1536 × 1024）。 |
 | `profile/assets/company-lockup-v9-profile-mono-dark-3x2.png` | 3:2 黑底白线白字上下版样张，叶片空心（1536 × 1024）。 |
 
-当前仓库维护以上两份说明文档及配套品牌展示图片，尚未提供组织级 Issue 模板、Pull Request 模板或其他公共协作配置。
+| `agent-policy/v1/README.md` | Radish 系列仓库共享的 AI Agent 与人工协作基线（v1）。 |
+| `asset-policy/v1/README.md` | Radish 系列源码仓通用的二进制资产准入规则与检查器（v1）。 |
+| `AGENTS.md` / `CLAUDE.md` | 本仓库协作约定入口（`CLAUDE.md` 为 `@AGENTS.md` 指针）。 |
+
+当前仓库维护组织主页、品牌展示图片，以及 `agent-policy/v1`、`asset-policy/v1` 两项跨仓协作/资产公共基线；尚未提供组织级 Issue/Pull Request 模板。
 
 ## 本地目录与 GitHub 展示
 
