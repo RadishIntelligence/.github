@@ -24,5 +24,13 @@ jobs:
           RADISH_ASSET_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           RADISH_ASSET_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: bash .radish-assets/check.sh --range "$RADISH_ASSET_BASE" "$RADISH_ASSET_HEAD"
+      - name: Check repository size policy
+        shell: bash
+        env:
+          RADISH_SIZE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          RADISH_SIZE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash .radish-size/check.sh --range "$RADISH_SIZE_BASE" "$RADISH_SIZE_HEAD"
       - name: Regression tests
-        run: bash asset-policy/v1/test.sh
+        run: |
+          bash asset-policy/v1/test.sh
+          bash size-policy/v1/test.sh

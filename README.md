@@ -47,9 +47,10 @@
 
 | `agent-policy/v1/README.md` | Radish 系列仓库共享的 AI Agent 与人工协作基线（v1）。 |
 | `asset-policy/v1/README.md` | Radish 系列源码仓通用的二进制资产准入规则与检查器（v1）。 |
+| `size-policy/v1/README.md` | Radish 系列源码仓通用的单文件源码与文档体量门禁规则与检查器（v1）。 |
 | `AGENTS.md` / `CLAUDE.md` | 本仓库协作约定入口（`CLAUDE.md` 为 `@AGENTS.md` 指针）。 |
 
-当前仓库维护组织主页、品牌展示图片，以及 `agent-policy/v1`、`asset-policy/v1` 两项跨仓协作/资产公共基线；尚未提供组织级 Issue/Pull Request 模板。
+当前仓库维护组织主页、品牌展示图片，以及 `agent-policy/v1`、`asset-policy/v1`、`size-policy/v1` 三项跨仓协作/资产/体量公共基线；尚未提供组织级 Issue/Pull Request 模板。
 
 ## 本地目录与 GitHub 展示
 
@@ -94,4 +95,8 @@ RadishIntelligence-Profile/
 
 本仓采用 [Radish 系列资产规则 v1](https://github.com/RadishIntelligence/.github/tree/main/asset-policy/v1)。单个二进制超过 5 MiB 时须登记例外，新增二进制合计超过 10 MiB 时提示复核。本仓的输出路径和例外以 [policy.tsv](.radish-assets/policy.tsv) 为准。
 
-新克隆在仓库根目录运行 `git config --local core.hooksPath .githooks` 启用本地钩子。PR 检查会核对新增提交中的资产。可用 `bash .radish-assets/check.sh --staged` 检查暂存区。
+新克隆在仓库根目录运行 `git config --local core.hooksPath .githooks` 启用本地钩子。PR 检查会核对新增提交中的资产与体量。可用 `bash .radish-assets/check.sh --staged` 与 `bash .radish-size/check.sh --staged` 检查暂存区。
+
+## 源码与文档体量门禁
+
+本仓同时采用 [Radish 系列源码与文档体量门禁 v1](https://github.com/RadishIntelligence/.github/tree/main/size-policy/v1)，按行数、UTF-8 字节数、单行最大字节数与非空行平均字节数四维约束，并对存量超标文件执行“只许缩小或持平”的棘轮机制。本仓基线与例外以 [policy.tsv](.radish-size/policy.tsv) 为准。

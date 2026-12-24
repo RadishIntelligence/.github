@@ -37,6 +37,7 @@ See @AGENTS.md
   - 仅要求审阅、解释或诊断时严格只读并给出依据；
   - 需求与范围明确、且不触及架构、公开契约、安全/隐私、依赖声明或验证基线时，**直接实施并完成对应最小验证**；
   - 存在实质歧义或触及高风险边界时，先完成所有独立的只读查证，再**一次性集中**列出方案与待确认项（不边问边等）。
+- **带建议提问**：遇到无法确定、需要项目所有者决策的事项时，在提出问题的同时须附带推荐方案或建议（并简述理由与主要权衡），不把开放问题裸抛给用户。
 - **原子工作流包授权**：
   - 未指定交付终点时默认交付本地差异与验证结果，不自动 `git commit` 或 `git push`；
   - 用户可在单次授权中覆盖整条原子发布流（精确提交 → 推送 `dev` → 创建 PR → 合入 `master`/`main` → 快进回流 `dev` 并推送），同一任务已覆盖的动作不重复确认；
@@ -50,8 +51,8 @@ See @AGENTS.md
 - **主线与回灌**：稳定主线（`master` 或 `main`，各仓沿用既有命名）仅通过 PR 合并，合并后优先 fast-forward 回灌 `dev`（禁止 rebase/reset/force push 改写共享历史）。
 - **本地机械护栏（`.githooks` / `.husky`）**：
   - `commit-msg`：强制 Conventional Commits，并拦截主流 AI 协作者署名（Claude、Anthropic、OpenAI、Codex、ChatGPT、Gemini、Copilot、Cursor、Devin、Antigravity 等）。
-  - `pre-commit`：执行 `.radish-assets/check.sh --staged` 及各仓轻量卫生检查。
-  - `pre-push`：拦截多分支仓直推 `master`/`main`（单分支仓或显式设置 `RADISH_ALLOW_DIRECT_MAIN_PUSH=1` 除外）、拦截共享分支删除与强推、在 `dev` 未回灌最新主线时给出提醒，并执行 `.radish-assets/check.sh --pre-push`。
+  - `pre-commit`：执行 `.radish-assets/check.sh --staged`、`.radish-size/check.sh --staged` 及各仓轻量卫生检查。
+  - `pre-push`：拦截多分支仓直推 `master`/`main`（单分支仓或显式设置 `RADISH_ALLOW_DIRECT_MAIN_PUSH=1` 除外）、拦截共享分支删除与强推、在 `dev` 未回灌最新主线时给出提醒，并执行 `.radish-assets/check.sh --pre-push` 与 `.radish-size/check.sh --pre-push`。
 
 ## 5. 状态文档与渐进式披露约定
 
